@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Send Email - Mailer{% endblock %}
+
+{% block content %}
+<h2>Send Email</h2>
+
+<form method="POST">
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" required placeholder="Email subject">
+
+    <label for="body">Message Body</label>
+    <textarea id="body" name="body" required placeholder="Email message..."></textarea>
+
+    <label for="recipients">Recipients</label>
+    <select id="recipients" name="recipients" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-top: 5px;">
+        <option value="all">All Subscribers ({{ subscribers|length }})</option>
+        {% for sub in subscribers %}
+            <option value="{{ sub.email }}">{{ sub.email }} ({{ sub.name }})</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" style="margin-top: 20px;">Send Email</button>
+</form>
+{% endblock %}

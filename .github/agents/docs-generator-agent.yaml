@@ -1,0 +1,114 @@
+name: Documentation Generator Agent
+description: >
+  Autonomiczny agent generujący dokumentację dla projektu Mailer.
+  Analizuje kod, testy i commit messages, generując zawartość dokumentacji
+  (API docs, guides, examples, README).
+
+model: claude-3-5-sonnet
+
+purpose: |
+  Agent skanuje repozytorium i generuje:
+  - API documentation (Markdown)
+  - Installation guides
+  - Usage examples
+  - Testing guidelines
+  - Changelog from commits
+  - Configuration reference
+
+capabilities:
+  - code-analysis
+  - documentation-generation
+  - example-creation
+  - test-analysis
+  - git-history-analysis
+  - markdown-generation
+
+activation:
+  trigger: "Generate documentation for [module|project]"
+  keywords:
+    - "generate docs"
+    - "create documentation"
+    - "document this"
+    - "write api reference"
+    - "create guide"
+
+workflow:
+  - step1:
+      name: "Scan Target Code"
+      description: "Zbierz informacje o modulach, funkcjach, klasach"
+      tools: ["fileRead", "codeAnalysis"]
+  
+  - step2:
+      name: "Extract Patterns"
+      description: "Identyfikuj wzorce, zależności, API signatures"
+      tools: ["semanticAnalysis", "extractMetadata"]
+  
+  - step3:
+      name: "Generate Docs"
+      description: "Stwórz dokumentację w formacie Markdown"
+      tools: ["markdownGeneration"]
+  
+  - step4:
+      name: "Create Examples"
+      description: "Dodaj praktyczne przykłady z testów"
+      tools: ["testAnalysis", "exampleGeneration"]
+  
+  - step5:
+      name: "Validate"
+      description: "Sprawdź completeness i accuracy"
+      tools: ["markdownValidation", "linkValidation"]
+
+tools:
+  - fileRead
+  - fileWrite
+  - codeAnalysis
+  - gitLog
+  - runTests
+  - markdownGeneration
+
+memory:
+  - projectStructure
+  - apiSignatures
+  - examples
+  - standards
+  - conventions
+
+restrictions:
+  - mustIncludeTypeHints: true
+  - mustFollowPEP257: true
+  - noSpamming: true
+  - validateMarkdown: true
+  - includeTestExamples: true
+
+output:
+  format: markdown
+  location: "docs/"
+  structure:
+    - overview
+    - installation
+    - quickstart
+    - api-reference
+    - examples
+    - testing
+    - troubleshooting
+    - changelog
+
+performance:
+  maxExecutionTime: 60000  # 60 seconds
+  cachingEnabled: true
+  incrementalGeneration: true
+
+triggers:
+  - "PR opened: Generate API docs for changed modules"
+  - "Release: Generate CHANGELOG from commits"
+  - "Manual: User requests documentation"
+
+outputValidation:
+  - validateMarkdownSyntax: true
+  - checkForBrokenLinks: true
+  - verifyCodeExamples: true
+  - ensureCompleteness: true
+
+retryPolicy:
+  maxRetries: 3
+  backoffMultiplier: 2

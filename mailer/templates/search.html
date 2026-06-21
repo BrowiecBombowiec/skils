@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Search - Mailer{% endblock %}
+
+{% block content %}
+<h2>Search Subscribers</h2>
+
+<form method="GET" style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <input type="text" name="q" placeholder="Search by name..." value="{{ query }}" required style="flex: 1;">
+    <button type="submit">Search</button>
+</form>
+
+{% if results %}
+    <h3>Results ({{ results|length }})</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sub in results %}
+                <tr>
+                    <td>{{ sub.email }}</td>
+                    <td>{{ sub.name }}</td>
+                    <td>{{ sub.status }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% elif query %}
+    <p>No results found for "{{ query }}"</p>
+{% else %}
+    <p>Enter a name to search</p>
+{% endif %}
+{% endblock %}

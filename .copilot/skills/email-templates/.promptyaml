@@ -1,0 +1,42 @@
+name: email-templates
+description: |
+  Skill dla tworzenia, zarządzania i testowania email templates.
+  Wspiera template inheritance, variable substitution, HTML/plain text,
+  i rendering patterns.
+
+topics:
+  - templates
+  - email
+  - jinja2
+  - html
+  - text-rendering
+  - testing
+
+applyTo:
+  - path: "**/templates/**"
+  - path: "**/test_*templates*"
+  - path: "**/*template*"
+
+languageDetection:
+  preferredLanguage: python
+  patterns:
+    - "jinja"
+    - "template"
+    - "render"
+    - ".html"
+    - "{% for"
+
+categories:
+  - Templating
+  - Email Design
+  - Best Practices
+
+relevance:
+  keywords:
+    - "template"
+    - "render"
+    - "variable"
+    - "substitution"
+    - "jinja2"
+
+documentationLink: "https://jinja.palletsprojects.com/"

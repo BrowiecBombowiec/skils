@@ -1,0 +1,46 @@
+name: mailer-complete-testing
+description: |
+  Kompleksowy skill dla kompletnego testowania wszystkich komponentów
+  Mailer (email validation, sending, subscribers management, Flask interface).
+  Zapewnia wzorce testowe, fixture'y, coverage guidelines i best practices.
+
+topics:
+  - testing
+  - pytest
+  - email
+  - flask
+  - validation
+  - mocking
+  - fixtures
+
+applyTo:
+  - path: "**/tests/**"
+  - path: "test_*.py"
+  - path: "**/*_test.py"
+  - path: "**/test_*subscribers*"
+  - path: "**/test_*email*"
+  - path: "**/test_*web*"
+
+languageDetection:
+  preferredLanguage: python
+  patterns:
+    - "pytest"
+    - "import pytest"
+    - "unittest.mock"
+    - "@pytest.fixture"
+
+categories:
+  - Testing
+  - Quality Assurance
+  - Best Practices
+
+relevance:
+  keywords:
+    - "test"
+    - "assert"
+    - "mock"
+    - "fixture"
+    - "coverage"
+    - "pytest"
+
+documentationLink: "https://docs.pytest.org/"

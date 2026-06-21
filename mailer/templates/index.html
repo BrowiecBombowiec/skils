@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Mailer{% endblock %}
+
+{% block content %}
+<h2>Welcome to Mailer</h2>
+
+<p>Email list management system for Mailer project.</p>
+
+<div style="margin-top: 30px;">
+    <h3>Quick Stats</h3>
+    <ul style="list-style: none; margin-top: 15px;">
+        <li>📧 Total Subscribers: <strong>{{ subscriber_count }}</strong></li>
+        <li>🎯 Recent Campaigns: <strong>0</strong></li>
+        <li>✅ Active: <strong>{{ subscriber_count }}</strong></li>
+    </ul>
+</div>
+
+<div style="margin-top: 30px;">
+    <h3>What's Next?</h3>
+    <ul style="margin-top: 15px;">
+        <li><a href="{{ url_for('add_subscriber') }}">Add a new subscriber</a></li>
+        <li><a href="{{ url_for('subscribers_list') }}">View all subscribers</a></li>
+        <li><a href="{{ url_for('send_email') }}">Send an email campaign</a></li>
+    </ul>
+</div>
+{% endblock %}

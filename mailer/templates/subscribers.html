@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Subscribers - Mailer{% endblock %}
+
+{% block content %}
+<h2>Subscribers ({{ subscribers|length }})</h2>
+
+{% if subscribers %}
+    <table>
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sub in subscribers %}
+                <tr>
+                    <td>{{ sub.email }}</td>
+                    <td>{{ sub.name }}</td>
+                    <td>{{ sub.status }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('remove_subscriber', email=sub.email) }}" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Remove subscriber?')">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No subscribers yet. <a href="{{ url_for('add_subscriber') }}">Add one now</a></p>
+{% endif %}
+
+<div style="margin-top: 20px;">
+    <a href="{{ url_for('add_subscriber') }}" class="btn">+ Add Subscriber</a>
+    {% if subscribers %}
+        <a href="{{ url_for('export') }}" class="btn">📥 Export CSV</a>
+    {% endif %}
+</div>
+{% endblock %}

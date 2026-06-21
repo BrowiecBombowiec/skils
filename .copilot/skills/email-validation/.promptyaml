@@ -1,0 +1,41 @@
+name: email-validation
+description: |
+  Skill dla walidacji adresów email i kompleksowego testowania.
+  Wspiera RFC 5322 format validation, edge cases i security patterns.
+
+topics:
+  - validation
+  - email
+  - regex
+  - testing
+  - security
+  - data-quality
+
+applyTo:
+  - path: "**/validators/**"
+  - path: "**/test_*validators*"
+  - path: "**/*validation*"
+  - path: "**/subscribers/**"
+
+languageDetection:
+  preferredLanguage: python
+  patterns:
+    - "email"
+    - "@"
+    - "validate"
+    - "regexp"
+
+categories:
+  - Validation
+  - Security
+  - Data Quality
+
+relevance:
+  keywords:
+    - "email"
+    - "validate"
+    - "format"
+    - "RFC"
+    - "invalid"
+
+documentationLink: "https://tools.ietf.org/html/rfc5322"

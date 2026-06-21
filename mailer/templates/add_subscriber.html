@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Add Subscriber - Mailer{% endblock %}
+
+{% block content %}
+<h2>Add Subscriber</h2>
+
+<form method="POST">
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" required placeholder="user@example.com">
+
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required placeholder="John Doe">
+
+    <button type="submit" style="margin-top: 20px;">Add Subscriber</button>
+</form>
+{% endblock %}
